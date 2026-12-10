@@ -4,65 +4,74 @@ The planned milestones for taking 30 Doing 30 from the opening build to a comple
 
 Order within a phase is a suggestion. **Depends** lists what has to exist first.
 
+## Starting scope
+
+The first milestones to build, because everything after them is tested through them. They are marked **Start** in the table.
+
+- **M01, funding ladder:** down rounds, bridge rounds and exits on the ladder from idea to IPO, tuned until the rate targets pass.
+- **M04, action log:** every player action recorded and replayable, in the format the replay targets use.
+- **M06, memory ledgers and opinion queries:** who remembers what about whom, starting with the 30 founders and 11 investors.
+
+<!-- milestone-table:start -->
 ## Milestone table
 
-| Phase | Milestone | Title | Depends on | Status |
-|---|---|---|---|---|
-| 0. Harden the opening | M01 | Balance: failure and exits | - | planned |
-| 0. Harden the opening | M02 | Software rendering performance | - | planned |
-| 0. Harden the opening | M03 | Saves, slots and settings | - | planned |
-| 0. Harden the opening | M04 | Debug console and replay | - | planned |
-| 1. The Living Valley | M05 | The cast | M03 | planned |
-| 1. The Living Valley | M06 | Relationships and memories | M05 | planned |
-| 1. The Living Valley | M07 | Headcount becomes people | M05 | planned |
-| 1. The Living Valley | M08 | The job market | M06, M07 | planned |
-| 1. The Living Valley | M09 | Secrets that travel | M06, M08 | planned |
-| 1. The Living Valley | M10 | Valley Graph and gossip feed | M08 | planned |
-| 1. The Living Valley | M11 | Co-founders | M06, M07 | planned |
-| 2. Phone and scenes | M12 | The phone | M05 | planned |
-| 2. Phone and scenes | M13 | Scene system | - | planned |
-| 2. Phone and scenes | M14 | Interior sets | M13 | planned |
-| 2. Phone and scenes | M15 | Story threads | M12, M13 | planned |
-| 3. Ego and conduct | M16 | Ego and Judgment | M07 | planned |
-| 3. Ego and conduct | M17 | Morale and culture | M07, M16 | planned |
-| 3. Ego and conduct | M18 | Conduct storylines | M09, M14, M15 | planned |
-| 3. Ego and conduct | M19 | NPC scandals | M18 | planned |
-| 3. Ego and conduct | M20 | Lessons | M16 | planned |
-| 4. Decks and VC meetings | M21 | Premade decks | - | planned |
-| 4. Decks and VC meetings | M22 | Deck import and export | M21 | planned |
-| 4. Decks and VC meetings | M23 | PDF deck import (optional) | M22 | planned |
-| 4. Decks and VC meetings | M24 | VC brain and the offline partner | M09, M21 | planned |
-| 4. Decks and VC meetings | M25 | The partner meeting scene | M14, M24 | planned |
-| 4. Decks and VC meetings | M26 | Claude engine | M24 | planned |
-| 4. Decks and VC meetings | M27 | Follow-ups and diligence | M08, M24 | planned |
-| 4. Decks and VC meetings | M28 | Term sheet negotiation | M29 | planned |
-| 5. Company depth | M29 | Cap table | M11 | planned |
-| 5. Company depth | M30 | Board of directors | M14, M28 | planned |
-| 5. Company depth | M31 | Competitors and sector mechanics | - | planned |
-| 5. Company depth | M32 | Market events | - | planned |
-| 6. The world comes alive | M33 | Event calendar | M06 | planned |
-| 6. The world comes alive | M34 | Demo Day | M25, M33 | planned |
-| 6. The world comes alive | M35 | Playable landmarks | M14 | planned |
-| 6. The world comes alive | M36 | Office progression | M07, M35 | planned |
-| 6. The world comes alive | M37 | Street conversations | M06 | planned |
-| 6. The world comes alive | M38 | Weather and seasons | - | planned |
-| 7. Consequences and endings | M39 | Investigation and trial | M09, M14 | planned |
-| 7. Consequences and endings | M40 | Second acts | M30 | planned |
-| 7. Consequences and endings | M41 | Exits | M29, M28 | planned |
-| 7. Consequences and endings | M42 | Three years later | M08, M39 | planned |
-| 7. Consequences and endings | M43 | Founder arcs: founders 1-10 | M15, M18 | planned |
-| 7. Consequences and endings | M44 | Founder arcs: founders 11-20 | M15, M18 | planned |
-| 7. Consequences and endings | M45 | Founder arcs: founders 21-30 | M15, M18 | planned |
-| 8. Player experience | M46 | Tutorial | M12 | planned |
-| 8. Player experience | M47 | Settings and accessibility | M03 | planned |
-| 8. Player experience | M48 | UI polish | - | planned |
-| 8. Player experience | M49 | Custom founder | - | planned |
-| 8. Player experience | M50 | Achievements and run history | M03 | planned |
-| 8. Player experience | M51 | Audio (optional) | - | planned |
-| 9. Release | M52 | Final balance and difficulty | - | planned |
-| 9. Release | M53 | Long-run stability | - | planned |
-| 9. Release | M54 | Full playthrough tests | M04 | planned |
-| 9. Release | M55 | Release package | - | planned |
+| Phase | Milestone | Title | Depends on | Start | Status |
+|---|---|---|---|---|---|
+| 0. Harden the opening | M01 | Balance: failure and exits | - | Start | planned |
+| 0. Harden the opening | M02 | Software rendering performance | - |  | planned |
+| 0. Harden the opening | M03 | Saves, slots and settings | - |  | planned |
+| 0. Harden the opening | M04 | Debug console and replay | - | Start | planned |
+| 1. The Living Valley | M05 | The cast | M03 |  | planned |
+| 1. The Living Valley | M06 | Relationships and memories | - | Start | planned |
+| 1. The Living Valley | M07 | Headcount becomes people | M05 |  | planned |
+| 1. The Living Valley | M08 | The job market | M06, M07 |  | planned |
+| 1. The Living Valley | M09 | Secrets that travel | M06, M08 |  | planned |
+| 1. The Living Valley | M10 | Valley Graph and gossip feed | M08 |  | planned |
+| 1. The Living Valley | M11 | Co-founders | M06, M07 |  | planned |
+| 2. Phone and scenes | M12 | The phone | M05 |  | planned |
+| 2. Phone and scenes | M13 | Scene system | - |  | planned |
+| 2. Phone and scenes | M14 | Interior sets | M13 |  | planned |
+| 2. Phone and scenes | M15 | Story threads | M12, M13 |  | planned |
+| 3. Ego and conduct | M16 | Ego and Judgment | M07 |  | planned |
+| 3. Ego and conduct | M17 | Morale and culture | M07, M16 |  | planned |
+| 3. Ego and conduct | M18 | Conduct storylines | M09, M14, M15 |  | planned |
+| 3. Ego and conduct | M19 | NPC scandals | M18 |  | planned |
+| 3. Ego and conduct | M20 | Lessons | M16 |  | planned |
+| 4. Decks and VC meetings | M21 | Premade decks | - |  | planned |
+| 4. Decks and VC meetings | M22 | Deck import and export | M21 |  | planned |
+| 4. Decks and VC meetings | M23 | PDF deck import (optional) | M22 |  | planned |
+| 4. Decks and VC meetings | M24 | Partner engine | M09, M21 |  | planned |
+| 4. Decks and VC meetings | M25 | The partner meeting scene | M14, M24 |  | planned |
+| 4. Decks and VC meetings | M26 | Follow-ups and diligence | M08, M24 |  | planned |
+| 4. Decks and VC meetings | M27 | Term sheet negotiation | M28 |  | planned |
+| 5. Company depth | M28 | Cap table | M11 |  | planned |
+| 5. Company depth | M29 | Board of directors | M14, M27 |  | planned |
+| 5. Company depth | M30 | Competitors and sector mechanics | - |  | planned |
+| 5. Company depth | M31 | Market events | - |  | planned |
+| 6. The world comes alive | M32 | Event calendar | M06 |  | planned |
+| 6. The world comes alive | M33 | Demo Day | M25, M32 |  | planned |
+| 6. The world comes alive | M34 | Playable landmarks | M14 |  | planned |
+| 6. The world comes alive | M35 | Office progression | M07, M34 |  | planned |
+| 6. The world comes alive | M36 | Street conversations | M06 |  | planned |
+| 6. The world comes alive | M37 | Weather and seasons | - |  | planned |
+| 7. Consequences and endings | M38 | Investigation and trial | M09, M14 |  | planned |
+| 7. Consequences and endings | M39 | Second acts | M29 |  | planned |
+| 7. Consequences and endings | M40 | Exits | M28, M27 |  | planned |
+| 7. Consequences and endings | M41 | Three years later | M08, M38 |  | planned |
+| 7. Consequences and endings | M42 | Founder arcs: founders 1-10 | M15, M18 |  | planned |
+| 7. Consequences and endings | M43 | Founder arcs: founders 11-20 | M15, M18 |  | planned |
+| 7. Consequences and endings | M44 | Founder arcs: founders 21-30 | M15, M18 |  | planned |
+| 8. Player experience | M45 | Tutorial | M12 |  | planned |
+| 8. Player experience | M46 | Settings and accessibility | M03 |  | planned |
+| 8. Player experience | M47 | UI polish | - |  | planned |
+| 8. Player experience | M48 | Custom founder | - |  | planned |
+| 8. Player experience | M49 | Achievements and run history | M03 |  | planned |
+| 8. Player experience | M50 | Audio (optional) | - |  | planned |
+| 9. Release | M51 | Final balance and difficulty | - |  | planned |
+| 9. Release | M52 | Long-run stability | - |  | planned |
+| 9. Release | M53 | Full playthrough tests | M04 |  | planned |
+| 9. Release | M54 | Release package | - |  | planned |
+<!-- milestone-table:end -->
 
 ## Definition of done (every milestone)
 
@@ -71,7 +80,7 @@ A milestone is done when all of these hold:
 1. `npm run typecheck` and `npm test` pass, with new unit tests for every new sim rule. Any new person is generated with `SampleNamer`; no real or realistic personal data.
 2. `npm run test:e2e` passes, with a new or extended spec for every new screen or interaction.
 3. `npm run build` succeeds and the game runs from `npm run serve:dist` ("deploy").
-4. `npm run sim` shows no unintended balance regression. Paste the before and after numbers into the commit message when the milestone touches the sim.
+4. `npm run test:targets` and `npm run sim` show no unintended balance regression. Paste the before and after numbers into the commit message when the milestone touches the sim.
 5. Screenshots of the new feature have been reviewed (`SCREENSHOTS=1`).
 6. Saves from the previous version still load: bump `SAVE_VERSION` and add a migration when state changes shape.
 7. README and docs are updated, and the work is committed.
@@ -82,13 +91,14 @@ A milestone is done when all of these hold:
 
 **M01. Balance: failure and exits**
 - Goal: realistic outcomes. Targets after 36 months in the AI Gold Rush: 20-30% shut down, 2-5% exits (acquisition or IPO), 6-10% indicted.
-- Build: down rounds, bridge rounds, an acquisition market, stronger cash pressure. Statistical balance tests with fixed seeds.
-- Done when: `npm run sim` hits the targets in all three eras within a stated tolerance, and a unit test locks the ranges.
+- Build: the funding ladder from idea to IPO gains down rounds, bridge rounds and an acquisition market, plus stronger cash pressure.
+- Starting scope: funding ladder.
+- Done when: `npm run test:targets` passes for all three eras (the rate targets in the README).
 
 **M02. Software rendering performance**
 - Goal: playable frame rate on machines without a dedicated GPU.
-- Build: measure first (`PERF=1`). Pause 3D rendering while the laptop is open, add frustum and distance culling for NPCs, an impostor or lower-detail rig for far characters, and an adaptive pixel ratio.
-- Done when: the perf probe reports at least 80% of the empty-canvas ceiling in explore mode, and the F3 overlay shows the active tier.
+- Build: measure first (`npm run test:perf`). Pause 3D rendering while the laptop is open, add frustum and distance culling for NPCs, an impostor or lower-detail rig for far characters, and an adaptive pixel ratio.
+- Done when: frame-rate target F1 passes (`npm run test:perf`), and the F3 overlay shows the active tier.
 
 **M03. Saves, slots and settings**
 - Goal: robust persistence.
@@ -97,8 +107,9 @@ A milestone is done when all of these hold:
 
 **M04. Debug console and replay**
 - Goal: a tool that makes every later milestone faster to test.
-- Build: a backtick console with commands (set cash, skip months, trigger event, teleport, spawn offer) and an action log that replays a run deterministically.
-- Done when: an e2e test reproduces a recorded run byte for byte through the replay log.
+- Build: an action log that records every player action and replays a run deterministically, and a backtick console with commands (set cash, skip months, trigger event, teleport, spawn offer).
+- Starting scope: action log.
+- Done when: the console writes the same action log format the replay targets (R1-R3) use, and an e2e test reproduces a recorded run byte for byte from it.
 
 ## Phase 1: The Living Valley
 
@@ -110,9 +121,9 @@ A milestone is done when all of these hold:
 
 **M06. Relationships and memories**
 - Goal: people remember what happened between them.
-- Build: a relationship graph, memory events with weights, decay (grudges fade slower than gratitude), and opinion queries such as "how does Marco feel about Chase".
+- Build: a memory ledger per relationship (events with weights), decay (grudges fade slower than gratitude), and opinion queries such as "how does Marco feel about Chase". It starts with the 30 founders and 11 investors; the M05 cast plugs in when it lands.
+- Starting scope: memory ledgers and opinion queries.
 - Done when: unit tests cover memory creation, decay and opinion scores, and the graph survives save/load.
-- Depends: M05.
 
 **M07. Headcount becomes people**
 - Goal: companies employ named people instead of a number.
@@ -216,13 +227,13 @@ A milestone is done when all of these hold:
 
 **M23. PDF deck import (optional)**
 - Goal: upload a real PDF deck.
-- Build: text extraction with pdf.js if the package mirror has it, page-to-slide mapping.
-- Done when: a fixture PDF imports correctly. Skip if the dependency is unavailable.
+- Build: text extraction with pdf.js or a similar library, and page-to-slide mapping.
+- Done when: a fixture PDF imports correctly, and the bundle stays within budget.
 - Depends: M22.
 
-**M24. VC brain and the offline partner**
+**M24. Partner engine**
 - Goal: meetings that judge your deck like a partner would.
-- Build: a `VcBrain` interface with a structured verdict (score, red flags, questions, decision, lessons) and an offline engine built on deck scoring and each investor's personality. Templated dialogue. Lying in answers creates secrets.
+- Build: a rules-based `PartnerEngine` that turns deck scoring and each investor's personality into a structured verdict (score, red flags, questions, decision, lessons), with templated dialogue. Lying in answers creates secrets.
 - Done when: each of the 11 investors gives distinct verdicts for the same deck in unit tests.
 - Depends: M09, M21.
 
@@ -232,112 +243,106 @@ A milestone is done when all of these hold:
 - Done when: a full meeting runs in an e2e test and the verdict drives funding.
 - Depends: M14, M24.
 
-**M26. Claude engine**
-- Goal: optional richer meetings using Claude.
-- Build: API key in settings, prompt building, JSON verdict validation, timeouts, and automatic fallback to the offline partner. Tests use recorded fixtures, with no network.
-- Done when: invalid or missing responses fall back cleanly in unit tests, and the game never requires a network.
-- Depends: M24.
-
-**M27. Follow-ups and diligence**
+**M26. Follow-ups and diligence**
 - Goal: meetings have consequences.
 - Build: pass emails with notes, advice that returns later, data room requests, and reference calls to your former employees (pulling from the Living Valley).
 - Done when: a mistreated ex-employee can sink a reference check in an e2e scenario.
 - Depends: M08, M24.
 
-**M28. Term sheet negotiation**
+**M27. Term sheet negotiation**
 - Goal: valuation is not the only term.
 - Build: liquidation preference, board seats, pro rata, option pool shuffle, exploding offers and counteroffers.
 - Done when: terms change later outcomes, such as exit payouts and board control, in unit tests.
-- Depends: M29.
+- Depends: M28.
 
 ## Phase 5: Company depth
 
-**M29. Cap table**
+**M28. Cap table**
 - Goal: ownership that dilutes.
 - Build: SAFEs and priced rounds, an option pool, dilution per round, and a cap table view.
 - Done when: the cap table always sums to 100% in property tests, and founder ownership is shown on The List.
 - Depends: M11.
 
-**M30. Board of directors**
+**M29. Board of directors**
 - Goal: the people who can fire you.
 - Build: board seats from rounds, quarterly board meetings (as scenes), a board confidence meter, and CEO removal.
 - Done when: a CEO can be removed in a test scenario, and board meetings reflect metrics and scandals.
-- Depends: M14, M28.
+- Depends: M14, M27.
 
-**M31. Competitors and sector mechanics**
+**M30. Competitors and sector mechanics**
 - Goal: companies compete.
 - Build: rivals in the same sector share a market, marketplace liquidity, enterprise sales cycles, and hardware inventory. Avoid biology and security sectors.
 - Done when: two companies in one sector measurably affect each other's growth in the sim.
 
-**M32. Market events**
+**M31. Market events**
 - Goal: the world changes mid-run.
 - Build: random macro events (a bank collapse, a crypto crash, an AI hype spike, a rate hike) with news and sim effects.
 - Done when: each event has a seeded trigger, a unit test, and a news story.
 
 ## Phase 6: The world comes alive
 
-**M33. Event calendar**
+**M32. Event calendar**
 - Goal: things to show up for.
 - Build: monthly mixers, conferences, hackathons and dinners; attending costs focus and builds relationships.
 - Done when: attendance changes relationships and the calendar app lists events.
 - Depends: M06.
 
-**M34. Demo Day**
+**M33. Demo Day**
 - Goal: the big pitch at The Accelerant.
 - Build: a crowd scene, a timed pitch, an investor interest meter, and follow-up intros.
 - Done when: Demo Day plays in e2e and its result feeds investor intros.
-- Depends: M25, M33.
+- Depends: M25, M32.
 
-**M35. Playable landmarks**
+**M34. Playable landmarks**
 - Goal: walk into the buildings.
 - Build: enterable coffee shop, Accelerant, Unicorn Tower lobby and courthouse, each with an interaction.
 - Done when: the player can enter and leave each one, with e2e coverage.
 - Depends: M14.
 
-**M36. Office progression**
+**M35. Office progression**
 - Goal: your workplace shows your success.
 - Build: garage, then co-working space, then office, then a Unicorn Tower floor, with employees visible at desks.
 - Done when: moving offices changes the set and burn, and the roster appears at desks.
-- Depends: M07, M35.
+- Depends: M07, M34.
 
-**M37. Street conversations**
+**M36. Street conversations**
 - Goal: talk to anyone you meet.
 - Build: dialogue driven by relationship state: gossip, recruiting, grudges.
 - Done when: the same NPC says different things depending on memories, in unit and e2e tests.
 - Depends: M06.
 
-**M38. Weather and seasons**
+**M37. Weather and seasons**
 - Goal: time feels real.
 - Build: seasons by month, fog days, rain, and traffic density by era.
 - Done when: weather is deterministic by seed, and costs stay within the frame budget.
 
 ## Phase 7: Consequences and endings
 
-**M39. Investigation and trial**
+**M38. Investigation and trial**
 - Goal: the courthouse pays off.
 - Build: subpoenas, lawyer choice, plea or trial, a courtroom scene, witnesses drawn from people holding your secrets, and the verdict.
 - Done when: trials play to at least three outcomes in e2e tests.
 - Depends: M09, M14.
 
-**M40. Second acts**
+**M39. Second acts**
 - Goal: life after the fall or the exit.
 - Build: after removal, failure or exit: start again, join another of the 30, become an angel, or launch a podcast.
 - Done when: the run continues after a game-ending event in each path.
-- Depends: M30.
+- Depends: M29.
 
-**M41. Exits**
+**M40. Exits**
 - Goal: winning looks like something.
 - Build: acquisition negotiations, acqui-hires, an IPO roadshow, and a bell-ringing scene. Payouts follow the cap table and terms.
 - Done when: payouts match the cap table in tests, and each exit type has a scene.
-- Depends: M29, M28.
+- Depends: M28, M27.
 
-**M42. Three years later**
+**M41. Three years later**
 - Goal: the payoff of the premise.
 - Build: a "30 Under 30, three years later" magazine spread with all 30 fates, where their people ended up, and a shareable recap image.
 - Done when: the epilogue renders for any run, with screenshots reviewed.
-- Depends: M08, M39.
+- Depends: M08, M38.
 
-**M43-M45. Founder arcs (founders 1-10, 11-20, 21-30)**
+**M42-M44. Founder arcs (founders 1-10, 11-20, 21-30)**
 - Goal: every founder has a personal storyline.
 - Build: per-founder threads tied to their trait, idea and temptations.
 - Done when: each arc can be completed in a scripted e2e run and passes the story lint.
@@ -345,54 +350,51 @@ A milestone is done when all of these hold:
 
 ## Phase 8: Player experience
 
-**M46. Tutorial**
+**M45. Tutorial**
 - Goal: a guided first month with a mentor character and contextual hints.
 - Done when: a new player completes month one guided, with e2e coverage.
 - Depends: M12.
 
-**M47. Settings and accessibility**
+**M46. Settings and accessibility**
 - Goal: key remapping, text size, colorblind-safe meters, reduced motion and pause.
 - Done when: each setting persists and an accessibility check passes on the main screens.
 - Depends: M03.
 
-**M48. UI polish**
+**M47. UI polish**
 - Goal: a consistent laptop OS: a notification center, transitions and shared components.
 - Done when: all apps use the shared components and screenshots are reviewed.
 
-**M49. Custom founder**
+**M48. Custom founder**
 - Goal: edit your founder's look and name, or create a 31st founder.
 - Done when: the custom founder works through the whole opening.
 
-**M50. Achievements and run history**
+**M49. Achievements and run history**
 - Goal: "Honest Unicorn", "Indicted at 29", stats across runs.
 - Done when: achievements unlock from sim events and persist.
 - Depends: M03.
 
-**M51. Audio (optional)**
+**M50. Audio (optional)**
 - Goal: procedural WebAudio sound effects and music, muted by default.
 - Done when: audio is unit tested through the WebAudio graph and checked by ear.
 
 ## Phase 9: Release
 
-**M52. Final balance and difficulty**
+**M51. Final balance and difficulty**
 - Goal: tuned difficulty curves and a sim report covering every system.
 - Done when: targets for every era and difficulty are met and locked in tests.
 
-**M53. Long-run stability**
+**M52. Long-run stability**
 - Goal: no leaks or slowdowns over a full 36-month run.
 - Done when: memory and frame time stay flat across a full automated run.
 
-**M54. Full playthrough tests**
+**M53. Full playthrough tests**
 - Goal: an automated 36-month playthrough with screenshot regression.
 - Done when: it runs in CI-style headless mode in under 15 minutes.
 - Depends: M04.
 
-**M55. Release package**
+**M54. Release package**
 - Goal: production build, offline bundle, release notes, and an installable PWA for a desktop feel.
 - Done when: the zip runs from `serve:dist` on a clean machine.
 
 ---
 
-## Suggested first five
-
-M01 (balance), M04 (debug console), M03 (saves), M05 (cast), M06 (relationships).

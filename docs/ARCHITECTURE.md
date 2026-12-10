@@ -31,7 +31,7 @@ Rules:
 
 ## Determinism
 
-All randomness goes through `core/rng.ts` (mulberry32). The simulation owns one `Rng` seeded from the session seed. Each founder's monthly decisions use a child stream: `rng.fork(founderId + month)`. Same seed plus same player actions gives byte-identical snapshots; `tests/unit/simulation.test.ts` checks this, including across a save/load round trip.
+All randomness goes through `core/rng.ts` (mulberry32). The simulation owns one `Rng` seeded from the session seed. Each founder's monthly decisions use a child stream: `rng.fork(founderId + month)`. Same seed plus same player actions gives byte-identical snapshots; `tests/unit/replay.test.ts` checks this by replaying a recorded action log, including across a save/load round trip (replay targets R1-R3 in the README).
 
 The 3D city has its own seeded stream (`city:<seed>`), so the same seed builds the same city.
 
@@ -71,5 +71,6 @@ Dream Valley should run on laptops without a dedicated GPU, where the browser re
 
 - `tests/unit`: deterministic tests for every sim module, save/load, collision and camera math.
 - `tests/e2e/opening.spec.ts`: the whole opening in Chrome with software WebGL.
-- `tests/e2e/perf*.spec.ts`: probes that print frame rates with parts of the scene disabled, plus the empty-canvas ceiling.
-- `scripts/simulate.ts`: outcome distribution over many seeds, used for balance.
+- `tests/e2e/perf.spec.ts` (`npm run test:perf`): frame-rate target F1 and a probe that prints frame rates with parts of the scene disabled.
+- `tests/targets/rates.test.ts` (`npm run test:targets`): outcome-rate bands per era, from `src/sim/balance.ts`.
+- `scripts/simulate.ts` (`npm run sim`): outcome distribution over many seeds, printed next to the rate targets.

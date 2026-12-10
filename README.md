@@ -25,8 +25,11 @@ Other scripts:
 | `npm run build` | Typecheck and production build into `dist/` |
 | `npm run serve:dist` | Serve `dist/` with a zero-dependency Node server |
 | `npm run sim -- 500 zirp` | Headless balance report: 500 seeded runs in an era |
+| `npm run test:targets` | Rate targets (balance outcome bands per era) |
+| `npm run test:perf` | Frame-rate target and performance probe in Chrome |
+| `npm run roadmap` | Regenerate the milestone tables from docs/ROADMAP.md |
 
-E2E options: `PW_CHANNEL=chrome` uses an installed Chrome instead of Playwright's bundled one, `SCREENSHOTS=1` saves screenshots to `test-results/screens/`, `PW_GPU=1` uses the real GPU instead of software WebGL, and `PERF=1 npx playwright test perf` runs the performance probes.
+E2E options: `PW_CHANNEL=chrome` uses an installed Chrome instead of Playwright's bundled one, `SCREENSHOTS=1` saves screenshots to `test-results/screens/`, and `PW_GPU=1` uses the real GPU instead of software WebGL.
 
 ## How it plays
 
@@ -58,84 +61,117 @@ E2E options: `PW_CHANNEL=chrome` uses an installed Chrome instead of Playwright'
 
 Ten schemes, from "Round Up the MRR" to "Borrow From the Float". Each one boosts *reported* metrics or investor appeal and leaves *evidence* that never fully goes away. Evidence plus fame becomes *heat*; whistleblowers, journalists, short sellers and a regulator roll against it every month. Exposure climbs from Clean to Whispers, Rumors, Press Inquiry, Exposé and Investigation, and a sustained investigation with enough evidence ends in an indictment. Coming clean cuts the evidence but costs valuation and reputation.
 
+## Targets as tests
+
+The game's core promises are written as tests, so each one passes or fails rather than being a matter of opinion.
+
+**Replay targets** (`npm test`, `tests/unit/replay.test.ts`). A run is fully defined by its seed and the player's action log.
+
+| ID | Target | Status |
+|---|---|---|
+| R1 | Same seed + same action log reproduces a 36-month run byte for byte | passing |
+| R2 | Save mid-run, load, replay the rest of the log: identical to the uninterrupted run | passing |
+| R3 | Different seed + same action log produces a different run | passing |
+
+**Rate targets** (`npm run test:targets`, `tests/targets/rates.test.ts`). Outcome rates for the 29 NPC companies after 36 months, over 80 seeded classes per era. The bands live in `src/sim/balance.ts`, and `npm run sim` prints them next to the results.
+
+| Era | Shut down | Exits (acquired or IPO) | Indicted |
+|---|---|---|---|
+| The AI Gold Rush | 20-30% | 2-5% | 6-10% |
+| The Free Money Years | 12-22% | 3-8% | 6-10% |
+| The Long Winter | 28-40% | 1-4% | 5-10% |
+
+Status: indicted passes in all three eras. **Shut down and exits fail today**: too few companies die and almost none exit. Milestone M01 makes them pass.
+
+**Frame-rate target** (`npm run test:perf`, `tests/e2e/perf.spec.ts`).
+
+| ID | Target | Status |
+|---|---|---|
+| F1 | In explore mode the game reaches 80% of the frame rate the same browser gets on an empty WebGL canvas | **failing** (about 40-70% under software WebGL); milestone M02 |
+
+Measuring against the browser's own empty-canvas rate keeps F1 meaningful on any machine, fast or slow.
+
 ## Roadmap
 
-This repo is the opening build: session setup, character select, the flyover, the garage laptop and the core simulation. The complete game is planned as **55 milestones in ten phases**. Each milestone ends with something playable or checkable, and the plan for each is revisited based on what the previous milestone turned up.
+This repo is the opening build: session setup, character select, the flyover, the garage laptop and the core simulation. The complete game is planned as **54 milestones in ten phases**. Each milestone ends with something playable or checkable, and the plan for each is revisited based on what the previous milestone turned up.
 
+**Starting scope** (marked *Start*): M01 funding ladder, M04 action log, and M06 memory ledgers and opinion queries. Everything after them is tested through them.
+
+<!-- readme-milestones:start -->
 | Phase | Milestones | Count |
 |---|---|---|
 | 0. Harden the opening | M01-M04 | 4 |
 | 1. The Living Valley | M05-M11 | 7 |
 | 2. Phone and scenes | M12-M15 | 4 |
 | 3. Ego and conduct | M16-M20 | 5 |
-| 4. Decks and VC meetings | M21-M28 | 8 |
-| 5. Company depth | M29-M32 | 4 |
-| 6. The world comes alive | M33-M38 | 6 |
-| 7. Consequences and endings | M39-M45 | 7 |
-| 8. Player experience | M46-M51 | 6 |
-| 9. Release | M52-M55 | 4 |
-
-Goals, scope, "done when" checks and dependencies for every milestone are in [docs/ROADMAP.md](docs/ROADMAP.md). The same list is in [docs/milestones.csv](docs/milestones.csv) (opens in Excel) and [docs/milestones.json](docs/milestones.json), with a status column. Follow the "Depends on" column rather than strict numeric order.
+| 4. Decks and VC meetings | M21-M27 | 7 |
+| 5. Company depth | M28-M31 | 4 |
+| 6. The world comes alive | M32-M37 | 6 |
+| 7. Consequences and endings | M38-M44 | 7 |
+| 8. Player experience | M45-M50 | 6 |
+| 9. Release | M51-M54 | 4 |
 
 ### Milestones by phase
 
-| Phase | Milestone | Title | Depends on |
-|---|---|---|---|
-| 0. Harden the opening | M01 | Balance: failure and exits | - |
-| 0. Harden the opening | M02 | Software rendering performance | - |
-| 0. Harden the opening | M03 | Saves, slots and settings | - |
-| 0. Harden the opening | M04 | Debug console and replay | - |
-| 1. The Living Valley | M05 | The cast | M03 |
-| 1. The Living Valley | M06 | Relationships and memories | M05 |
-| 1. The Living Valley | M07 | Headcount becomes people | M05 |
-| 1. The Living Valley | M08 | The job market | M06, M07 |
-| 1. The Living Valley | M09 | Secrets that travel | M06, M08 |
-| 1. The Living Valley | M10 | Valley Graph and gossip feed | M08 |
-| 1. The Living Valley | M11 | Co-founders | M06, M07 |
-| 2. Phone and scenes | M12 | The phone | M05 |
-| 2. Phone and scenes | M13 | Scene system | - |
-| 2. Phone and scenes | M14 | Interior sets | M13 |
-| 2. Phone and scenes | M15 | Story threads | M12, M13 |
-| 3. Ego and conduct | M16 | Ego and Judgment | M07 |
-| 3. Ego and conduct | M17 | Morale and culture | M07, M16 |
-| 3. Ego and conduct | M18 | Conduct storylines | M09, M14, M15 |
-| 3. Ego and conduct | M19 | NPC scandals | M18 |
-| 3. Ego and conduct | M20 | Lessons | M16 |
-| 4. Decks and VC meetings | M21 | Premade decks | - |
-| 4. Decks and VC meetings | M22 | Deck import and export | M21 |
-| 4. Decks and VC meetings | M23 | PDF deck import (optional) | M22 |
-| 4. Decks and VC meetings | M24 | VC brain and the offline partner | M09, M21 |
-| 4. Decks and VC meetings | M25 | The partner meeting scene | M14, M24 |
-| 4. Decks and VC meetings | M26 | Claude engine | M24 |
-| 4. Decks and VC meetings | M27 | Follow-ups and diligence | M08, M24 |
-| 4. Decks and VC meetings | M28 | Term sheet negotiation | M29 |
-| 5. Company depth | M29 | Cap table | M11 |
-| 5. Company depth | M30 | Board of directors | M14, M28 |
-| 5. Company depth | M31 | Competitors and sector mechanics | - |
-| 5. Company depth | M32 | Market events | - |
-| 6. The world comes alive | M33 | Event calendar | M06 |
-| 6. The world comes alive | M34 | Demo Day | M25, M33 |
-| 6. The world comes alive | M35 | Playable landmarks | M14 |
-| 6. The world comes alive | M36 | Office progression | M07, M35 |
-| 6. The world comes alive | M37 | Street conversations | M06 |
-| 6. The world comes alive | M38 | Weather and seasons | - |
-| 7. Consequences and endings | M39 | Investigation and trial | M09, M14 |
-| 7. Consequences and endings | M40 | Second acts | M30 |
-| 7. Consequences and endings | M41 | Exits | M29, M28 |
-| 7. Consequences and endings | M42 | Three years later | M08, M39 |
-| 7. Consequences and endings | M43 | Founder arcs: founders 1-10 | M15, M18 |
-| 7. Consequences and endings | M44 | Founder arcs: founders 11-20 | M15, M18 |
-| 7. Consequences and endings | M45 | Founder arcs: founders 21-30 | M15, M18 |
-| 8. Player experience | M46 | Tutorial | M12 |
-| 8. Player experience | M47 | Settings and accessibility | M03 |
-| 8. Player experience | M48 | UI polish | - |
-| 8. Player experience | M49 | Custom founder | - |
-| 8. Player experience | M50 | Achievements and run history | M03 |
-| 8. Player experience | M51 | Audio (optional) | - |
-| 9. Release | M52 | Final balance and difficulty | - |
-| 9. Release | M53 | Long-run stability | - |
-| 9. Release | M54 | Full playthrough tests | M04 |
-| 9. Release | M55 | Release package | - |
+| Phase | Milestone | Title | Depends on | Start |
+|---|---|---|---|---|
+| 0. Harden the opening | M01 | Balance: failure and exits | - | Start |
+| 0. Harden the opening | M02 | Software rendering performance | - |  |
+| 0. Harden the opening | M03 | Saves, slots and settings | - |  |
+| 0. Harden the opening | M04 | Debug console and replay | - | Start |
+| 1. The Living Valley | M05 | The cast | M03 |  |
+| 1. The Living Valley | M06 | Relationships and memories | - | Start |
+| 1. The Living Valley | M07 | Headcount becomes people | M05 |  |
+| 1. The Living Valley | M08 | The job market | M06, M07 |  |
+| 1. The Living Valley | M09 | Secrets that travel | M06, M08 |  |
+| 1. The Living Valley | M10 | Valley Graph and gossip feed | M08 |  |
+| 1. The Living Valley | M11 | Co-founders | M06, M07 |  |
+| 2. Phone and scenes | M12 | The phone | M05 |  |
+| 2. Phone and scenes | M13 | Scene system | - |  |
+| 2. Phone and scenes | M14 | Interior sets | M13 |  |
+| 2. Phone and scenes | M15 | Story threads | M12, M13 |  |
+| 3. Ego and conduct | M16 | Ego and Judgment | M07 |  |
+| 3. Ego and conduct | M17 | Morale and culture | M07, M16 |  |
+| 3. Ego and conduct | M18 | Conduct storylines | M09, M14, M15 |  |
+| 3. Ego and conduct | M19 | NPC scandals | M18 |  |
+| 3. Ego and conduct | M20 | Lessons | M16 |  |
+| 4. Decks and VC meetings | M21 | Premade decks | - |  |
+| 4. Decks and VC meetings | M22 | Deck import and export | M21 |  |
+| 4. Decks and VC meetings | M23 | PDF deck import (optional) | M22 |  |
+| 4. Decks and VC meetings | M24 | Partner engine | M09, M21 |  |
+| 4. Decks and VC meetings | M25 | The partner meeting scene | M14, M24 |  |
+| 4. Decks and VC meetings | M26 | Follow-ups and diligence | M08, M24 |  |
+| 4. Decks and VC meetings | M27 | Term sheet negotiation | M28 |  |
+| 5. Company depth | M28 | Cap table | M11 |  |
+| 5. Company depth | M29 | Board of directors | M14, M27 |  |
+| 5. Company depth | M30 | Competitors and sector mechanics | - |  |
+| 5. Company depth | M31 | Market events | - |  |
+| 6. The world comes alive | M32 | Event calendar | M06 |  |
+| 6. The world comes alive | M33 | Demo Day | M25, M32 |  |
+| 6. The world comes alive | M34 | Playable landmarks | M14 |  |
+| 6. The world comes alive | M35 | Office progression | M07, M34 |  |
+| 6. The world comes alive | M36 | Street conversations | M06 |  |
+| 6. The world comes alive | M37 | Weather and seasons | - |  |
+| 7. Consequences and endings | M38 | Investigation and trial | M09, M14 |  |
+| 7. Consequences and endings | M39 | Second acts | M29 |  |
+| 7. Consequences and endings | M40 | Exits | M28, M27 |  |
+| 7. Consequences and endings | M41 | Three years later | M08, M38 |  |
+| 7. Consequences and endings | M42 | Founder arcs: founders 1-10 | M15, M18 |  |
+| 7. Consequences and endings | M43 | Founder arcs: founders 11-20 | M15, M18 |  |
+| 7. Consequences and endings | M44 | Founder arcs: founders 21-30 | M15, M18 |  |
+| 8. Player experience | M45 | Tutorial | M12 |  |
+| 8. Player experience | M46 | Settings and accessibility | M03 |  |
+| 8. Player experience | M47 | UI polish | - |  |
+| 8. Player experience | M48 | Custom founder | - |  |
+| 8. Player experience | M49 | Achievements and run history | M03 |  |
+| 8. Player experience | M50 | Audio (optional) | - |  |
+| 9. Release | M51 | Final balance and difficulty | - |  |
+| 9. Release | M52 | Long-run stability | - |  |
+| 9. Release | M53 | Full playthrough tests | M04 |  |
+| 9. Release | M54 | Release package | - |  |
+<!-- readme-milestones:end -->
+
+Goals, scope, "done when" checks and dependencies for every milestone are in [docs/ROADMAP.md](docs/ROADMAP.md). The same list is in [docs/milestones.csv](docs/milestones.csv) (opens in Excel) and [docs/milestones.json](docs/milestones.json), with a status column. `npm run roadmap` regenerates the tables from ROADMAP.md. Follow the "Depends on" column rather than strict numeric order.
 
 ## Project layout
 
@@ -167,7 +203,7 @@ The simulation never imports the world or the UI, so it runs headless in tests a
 ## Known gaps
 
 - **Balance.** After 36 months most companies are still alive at Seed or Series A. Too few shut down, and growth rounds, IPOs and acquisitions almost never happen. `npm run sim` shows the distribution per era.
-- **Software rendering performance.** On a real GPU the game runs at the display refresh rate. Under software WebGL it is bounded by how fast the browser can present any canvas at all; `PERF=1 npx playwright test perf` prints the empty-canvas ceiling next to the game's frame rate.
+- **Software rendering performance.** On a real GPU the game runs at the display refresh rate. Under software WebGL it is bounded by how fast the browser can present any canvas at all; `npm run test:perf` compares the game with the empty-canvas rate (target F1).
 - **Landmarks are information panels for now.** Pitch meetings, demo day and the courtroom happen in menus, not in the world.
 - **No audio.**
 

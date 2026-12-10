@@ -7,9 +7,10 @@
       "phaseName": "Harden the opening",
       "title": "Balance: failure and exits",
       "goal": "Realistic outcomes. Targets after 36 months in the AI Gold Rush: 20-30% shut down, 2-5% exits (acquisition or IPO), 6-10% indicted.",
-      "build": "Down rounds, bridge rounds, an acquisition market, stronger cash pressure. Statistical balance tests with fixed seeds.",
-      "doneWhen": "`npm run sim` hits the targets in all three eras within a stated tolerance, and a unit test locks the ranges.",
+      "build": "The funding ladder from idea to IPO gains down rounds, bridge rounds and an acquisition market, plus stronger cash pressure.",
+      "doneWhen": "`npm run test:targets` passes for all three eras (the rate targets in the README).",
       "dependsOn": [],
+      "start": "funding ladder",
       "status": "planned"
     },
     {
@@ -18,9 +19,10 @@
       "phaseName": "Harden the opening",
       "title": "Software rendering performance",
       "goal": "Playable frame rate on machines without a dedicated GPU.",
-      "build": "Measure first (`PERF=1`). Pause 3D rendering while the laptop is open, add frustum and distance culling for NPCs, an impostor or lower-detail rig for far characters, and an adaptive pixel ratio.",
-      "doneWhen": "The perf probe reports at least 80% of the empty-canvas ceiling in explore mode, and the F3 overlay shows the active tier.",
+      "build": "Measure first (`npm run test:perf`). Pause 3D rendering while the laptop is open, add frustum and distance culling for NPCs, an impostor or lower-detail rig for far characters, and an adaptive pixel ratio.",
+      "doneWhen": "Frame-rate target F1 passes (`npm run test:perf`), and the F3 overlay shows the active tier.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
@@ -32,6 +34,7 @@
       "build": "Three save slots plus autosave, a migration chain for `SAVE_VERSION`, persisted settings (graphics, intro, controls), and export/import of a save file.",
       "doneWhen": "A version-1 save loads after migration in a unit test, and slots work end to end.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
@@ -40,9 +43,10 @@
       "phaseName": "Harden the opening",
       "title": "Debug console and replay",
       "goal": "A tool that makes every later milestone faster to test.",
-      "build": "A backtick console with commands (set cash, skip months, trigger event, teleport, spawn offer) and an action log that replays a run deterministically.",
-      "doneWhen": "An e2e test reproduces a recorded run byte for byte through the replay log.",
+      "build": "An action log that records every player action and replays a run deterministically, and a backtick console with commands (set cash, skip months, trigger event, teleport, spawn offer).",
+      "doneWhen": "The console writes the same action log format the replay targets (R1-R3) use, and an e2e test reproduces a recorded run byte for byte from it.",
       "dependsOn": [],
+      "start": "action log",
       "status": "planned"
     },
     {
@@ -56,6 +60,7 @@
       "dependsOn": [
         "M03"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -64,11 +69,10 @@
       "phaseName": "The Living Valley",
       "title": "Relationships and memories",
       "goal": "People remember what happened between them.",
-      "build": "A relationship graph, memory events with weights, decay (grudges fade slower than gratitude), and opinion queries such as \"how does Marco feel about Chase\".",
+      "build": "A memory ledger per relationship (events with weights), decay (grudges fade slower than gratitude), and opinion queries such as \"how does Marco feel about Chase\". It starts with the 30 founders and 11 investors; the M05 cast plugs in when it lands.",
       "doneWhen": "Unit tests cover memory creation, decay and opinion scores, and the graph survives save/load.",
-      "dependsOn": [
-        "M05"
-      ],
+      "dependsOn": [],
+      "start": "memory ledgers and opinion queries",
       "status": "planned"
     },
     {
@@ -82,6 +86,7 @@
       "dependsOn": [
         "M05"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -96,6 +101,7 @@
         "M06",
         "M07"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -110,6 +116,7 @@
         "M06",
         "M08"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -123,6 +130,7 @@
       "dependsOn": [
         "M08"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -137,6 +145,7 @@
         "M06",
         "M07"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -150,6 +159,7 @@
       "dependsOn": [
         "M05"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -161,6 +171,7 @@
       "build": "Scene scripts (shots, actors, poses, dialogue lines, choices, fades, title cards, sim effects) and a scene player reusing the flyover letterbox. A script validator.",
       "doneWhen": "A sample scene plays from data in an e2e test, and invalid scripts fail validation in a unit test.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
@@ -174,6 +185,7 @@
       "dependsOn": [
         "M13"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -188,6 +200,7 @@
         "M12",
         "M13"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -201,6 +214,7 @@
       "dependsOn": [
         "M07"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -215,6 +229,7 @@
         "M07",
         "M16"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -230,6 +245,7 @@
         "M14",
         "M15"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -243,6 +259,7 @@
       "dependsOn": [
         "M18"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -256,6 +273,7 @@
       "dependsOn": [
         "M16"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -267,6 +285,7 @@
       "build": "A premade deck for each of the 30 founders, each showing a lesson, plus deck version history.",
       "doneWhen": "Every founder's deck loads, scores in an expected band, and passes a content lint.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
@@ -280,6 +299,7 @@
       "dependsOn": [
         "M21"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -288,25 +308,27 @@
       "phaseName": "Decks and VC meetings",
       "title": "PDF deck import (optional)",
       "goal": "Upload a real PDF deck.",
-      "build": "Text extraction with pdf.js if the package mirror has it, page-to-slide mapping.",
-      "doneWhen": "A fixture PDF imports correctly. Skip if the dependency is unavailable.",
+      "build": "Text extraction with pdf.js or a similar library, and page-to-slide mapping.",
+      "doneWhen": "A fixture PDF imports correctly, and the bundle stays within budget.",
       "dependsOn": [
         "M22"
       ],
+      "start": "",
       "status": "planned"
     },
     {
       "milestone": "M24",
       "phase": 4,
       "phaseName": "Decks and VC meetings",
-      "title": "VC brain and the offline partner",
+      "title": "Partner engine",
       "goal": "Meetings that judge your deck like a partner would.",
-      "build": "A `VcBrain` interface with a structured verdict (score, red flags, questions, decision, lessons) and an offline engine built on deck scoring and each investor's personality. Templated dialogue. Lying in answers creates secrets.",
+      "build": "A rules-based `PartnerEngine` that turns deck scoring and each investor's personality into a structured verdict (score, red flags, questions, decision, lessons), with templated dialogue. Lying in answers creates secrets.",
       "doneWhen": "Each of the 11 investors gives distinct verdicts for the same deck in unit tests.",
       "dependsOn": [
         "M09",
         "M21"
       ],
+      "start": "",
       "status": "planned"
     },
     {
@@ -321,23 +343,11 @@
         "M14",
         "M24"
       ],
+      "start": "",
       "status": "planned"
     },
     {
       "milestone": "M26",
-      "phase": 4,
-      "phaseName": "Decks and VC meetings",
-      "title": "Claude engine",
-      "goal": "Optional richer meetings using Claude.",
-      "build": "API key in settings, prompt building, JSON verdict validation, timeouts, and automatic fallback to the offline partner. Tests use recorded fixtures, with no network.",
-      "doneWhen": "Invalid or missing responses fall back cleanly in unit tests, and the game never requires a network.",
-      "dependsOn": [
-        "M24"
-      ],
-      "status": "planned"
-    },
-    {
-      "milestone": "M27",
       "phase": 4,
       "phaseName": "Decks and VC meetings",
       "title": "Follow-ups and diligence",
@@ -348,10 +358,11 @@
         "M08",
         "M24"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M28",
+      "milestone": "M27",
       "phase": 4,
       "phaseName": "Decks and VC meetings",
       "title": "Term sheet negotiation",
@@ -359,12 +370,13 @@
       "build": "Liquidation preference, board seats, pro rata, option pool shuffle, exploding offers and counteroffers.",
       "doneWhen": "Terms change later outcomes, such as exit payouts and board control, in unit tests.",
       "dependsOn": [
-        "M29"
+        "M28"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M29",
+      "milestone": "M28",
       "phase": 5,
       "phaseName": "Company depth",
       "title": "Cap table",
@@ -374,10 +386,11 @@
       "dependsOn": [
         "M11"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M30",
+      "milestone": "M29",
       "phase": 5,
       "phaseName": "Company depth",
       "title": "Board of directors",
@@ -386,12 +399,13 @@
       "doneWhen": "A CEO can be removed in a test scenario, and board meetings reflect metrics and scandals.",
       "dependsOn": [
         "M14",
-        "M28"
+        "M27"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M31",
+      "milestone": "M30",
       "phase": 5,
       "phaseName": "Company depth",
       "title": "Competitors and sector mechanics",
@@ -399,10 +413,11 @@
       "build": "Rivals in the same sector share a market, marketplace liquidity, enterprise sales cycles, and hardware inventory. Avoid biology and security sectors.",
       "doneWhen": "Two companies in one sector measurably affect each other's growth in the sim.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M32",
+      "milestone": "M31",
       "phase": 5,
       "phaseName": "Company depth",
       "title": "Market events",
@@ -410,10 +425,11 @@
       "build": "Random macro events (a bank collapse, a crypto crash, an AI hype spike, a rate hike) with news and sim effects.",
       "doneWhen": "Each event has a seeded trigger, a unit test, and a news story.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M33",
+      "milestone": "M32",
       "phase": 6,
       "phaseName": "The world comes alive",
       "title": "Event calendar",
@@ -423,10 +439,11 @@
       "dependsOn": [
         "M06"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M34",
+      "milestone": "M33",
       "phase": 6,
       "phaseName": "The world comes alive",
       "title": "Demo Day",
@@ -435,12 +452,13 @@
       "doneWhen": "Demo Day plays in e2e and its result feeds investor intros.",
       "dependsOn": [
         "M25",
-        "M33"
+        "M32"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M35",
+      "milestone": "M34",
       "phase": 6,
       "phaseName": "The world comes alive",
       "title": "Playable landmarks",
@@ -450,10 +468,11 @@
       "dependsOn": [
         "M14"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M36",
+      "milestone": "M35",
       "phase": 6,
       "phaseName": "The world comes alive",
       "title": "Office progression",
@@ -462,12 +481,13 @@
       "doneWhen": "Moving offices changes the set and burn, and the roster appears at desks.",
       "dependsOn": [
         "M07",
-        "M35"
+        "M34"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M37",
+      "milestone": "M36",
       "phase": 6,
       "phaseName": "The world comes alive",
       "title": "Street conversations",
@@ -477,10 +497,11 @@
       "dependsOn": [
         "M06"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M38",
+      "milestone": "M37",
       "phase": 6,
       "phaseName": "The world comes alive",
       "title": "Weather and seasons",
@@ -488,10 +509,11 @@
       "build": "Seasons by month, fog days, rain, and traffic density by era.",
       "doneWhen": "Weather is deterministic by seed, and costs stay within the frame budget.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M39",
+      "milestone": "M38",
       "phase": 7,
       "phaseName": "Consequences and endings",
       "title": "Investigation and trial",
@@ -502,10 +524,11 @@
         "M09",
         "M14"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M40",
+      "milestone": "M39",
       "phase": 7,
       "phaseName": "Consequences and endings",
       "title": "Second acts",
@@ -513,12 +536,13 @@
       "build": "After removal, failure or exit: start again, join another of the 30, become an angel, or launch a podcast.",
       "doneWhen": "The run continues after a game-ending event in each path.",
       "dependsOn": [
-        "M30"
+        "M29"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M41",
+      "milestone": "M40",
       "phase": 7,
       "phaseName": "Consequences and endings",
       "title": "Exits",
@@ -526,13 +550,14 @@
       "build": "Acquisition negotiations, acqui-hires, an IPO roadshow, and a bell-ringing scene. Payouts follow the cap table and terms.",
       "doneWhen": "Payouts match the cap table in tests, and each exit type has a scene.",
       "dependsOn": [
-        "M29",
-        "M28"
+        "M28",
+        "M27"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M42",
+      "milestone": "M41",
       "phase": 7,
       "phaseName": "Consequences and endings",
       "title": "Three years later",
@@ -541,12 +566,13 @@
       "doneWhen": "The epilogue renders for any run, with screenshots reviewed.",
       "dependsOn": [
         "M08",
-        "M39"
+        "M38"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M43",
+      "milestone": "M42",
       "phase": 7,
       "phaseName": "Consequences and endings",
       "title": "Founder arcs: founders 1-10",
@@ -557,10 +583,11 @@
         "M15",
         "M18"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M44",
+      "milestone": "M43",
       "phase": 7,
       "phaseName": "Consequences and endings",
       "title": "Founder arcs: founders 11-20",
@@ -571,10 +598,11 @@
         "M15",
         "M18"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M45",
+      "milestone": "M44",
       "phase": 7,
       "phaseName": "Consequences and endings",
       "title": "Founder arcs: founders 21-30",
@@ -585,10 +613,11 @@
         "M15",
         "M18"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M46",
+      "milestone": "M45",
       "phase": 8,
       "phaseName": "Player experience",
       "title": "Tutorial",
@@ -598,10 +627,11 @@
       "dependsOn": [
         "M12"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M47",
+      "milestone": "M46",
       "phase": 8,
       "phaseName": "Player experience",
       "title": "Settings and accessibility",
@@ -611,10 +641,11 @@
       "dependsOn": [
         "M03"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M48",
+      "milestone": "M47",
       "phase": 8,
       "phaseName": "Player experience",
       "title": "UI polish",
@@ -622,10 +653,11 @@
       "build": "",
       "doneWhen": "All apps use the shared components and screenshots are reviewed.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M49",
+      "milestone": "M48",
       "phase": 8,
       "phaseName": "Player experience",
       "title": "Custom founder",
@@ -633,10 +665,11 @@
       "build": "",
       "doneWhen": "The custom founder works through the whole opening.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M50",
+      "milestone": "M49",
       "phase": 8,
       "phaseName": "Player experience",
       "title": "Achievements and run history",
@@ -646,10 +679,11 @@
       "dependsOn": [
         "M03"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M51",
+      "milestone": "M50",
       "phase": 8,
       "phaseName": "Player experience",
       "title": "Audio (optional)",
@@ -657,10 +691,11 @@
       "build": "",
       "doneWhen": "Audio is unit tested through the WebAudio graph and checked by ear.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M52",
+      "milestone": "M51",
       "phase": 9,
       "phaseName": "Release",
       "title": "Final balance and difficulty",
@@ -668,10 +703,11 @@
       "build": "",
       "doneWhen": "Targets for every era and difficulty are met and locked in tests.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M53",
+      "milestone": "M52",
       "phase": 9,
       "phaseName": "Release",
       "title": "Long-run stability",
@@ -679,10 +715,11 @@
       "build": "",
       "doneWhen": "Memory and frame time stay flat across a full automated run.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M54",
+      "milestone": "M53",
       "phase": 9,
       "phaseName": "Release",
       "title": "Full playthrough tests",
@@ -692,10 +729,11 @@
       "dependsOn": [
         "M04"
       ],
+      "start": "",
       "status": "planned"
     },
     {
-      "milestone": "M55",
+      "milestone": "M54",
       "phase": 9,
       "phaseName": "Release",
       "title": "Release package",
@@ -703,6 +741,7 @@
       "build": "",
       "doneWhen": "The zip runs from `serve:dist` on a clean machine.",
       "dependsOn": [],
+      "start": "",
       "status": "planned"
     }
   ]

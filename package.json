@@ -14,7 +14,10 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "sim": "vite-node scripts/simulate.ts",
-    "serve:dist": "node scripts/serve-dist.mjs"
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "test:targets": "vitest run --mode targets",
+    "test:perf": "playwright test",
+    "roadmap": "node scripts/roadmap.mjs"
   },
   "dependencies": {
     "three": "^0.170.0"

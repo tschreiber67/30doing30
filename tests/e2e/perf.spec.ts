@@ -1,14 +1,42 @@
-import { test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Performance probe, not a pass/fail test: measures frames per second at
- * Main Street under software WebGL with parts of the scene toggled off,
- * to see what actually costs time. Run with: PERF=1 npx playwright test perf
+ * Performance tests (tagged @perf, excluded from the default e2e run).
+ * Run with: npm run test:perf
+ *
+ * F1 is the frame-rate target from the README ("Targets as tests"): in
+ * explore mode the game must reach 80% of the frame rate this browser
+ * achieves on an empty WebGL canvas, so the target holds on any machine.
+ * The probe below it prints where frame time goes.
  */
-test.skip(!process.env.PERF, 'set PERF=1 to run the performance probe');
 
-test('where do the frames go', async ({ page }) => {
-  test.setTimeout(180_000);
+const TARGET_SHARE = 0.8;
+
+/** Frames per second this browser presents for an empty WebGL canvas. */
+async function emptyCanvasCeiling(page: Page): Promise<number> {
+  await page.setContent(`<canvas id="c" style="position:fixed;inset:0;width:100%;height:100%"></canvas>`);
+  return page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const c = document.getElementById('c') as HTMLCanvasElement;
+        c.width = innerWidth;
+        c.height = innerHeight;
+        const gl = c.getContext('webgl2')!;
+        let frames = 0;
+        const start = performance.now();
+        const loop = () => {
+          gl.clearColor(Math.random(), 0.3, 0.5, 1);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          frames++;
+          if (performance.now() - start < 3000) requestAnimationFrame(loop);
+          else resolve(frames / ((performance.now() - start) / 1000));
+        };
+        requestAnimationFrame(loop);
+      }),
+  );
+}
+
+async function enterExplore(page: Page): Promise<void> {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -18,6 +46,21 @@ test('where do the frames go', async ({ page }) => {
   await page.click('#btn-start');
   await page.waitForFunction(() => window.__dv.state().mode === 'seated');
   await page.evaluate(() => window.__dv.game.debugTeleport('accelerant'));
+}
+
+test('F1: explore mode reaches 80% of the empty-canvas frame rate @perf', async ({ page }) => {
+  test.setTimeout(120_000);
+  const ceiling = await emptyCanvasCeiling(page);
+  await enterExplore(page);
+  await page.waitForTimeout(3000);
+  const fps = await page.evaluate(() => window.__dv.state().fps);
+  console.log(`ceiling ${ceiling.toFixed(1)} fps, game ${fps.toFixed(1)} fps (${((100 * fps) / ceiling).toFixed(0)}%)`);
+  expect(fps).toBeGreaterThanOrEqual(TARGET_SHARE * ceiling);
+});
+
+test('probe: where do the frames go @perf', async ({ page }) => {
+  test.setTimeout(180_000);
+  await enterExplore(page);
 
   const measure = async (label: string, setup: string) => {
     await page.evaluate(setup);
@@ -34,8 +77,7 @@ test('where do the frames go', async ({ page }) => {
   const w = 'window.__dv.game.world';
   await measure('baseline', '0');
   await measure('no UI overlay', `document.getElementById('ui').style.display = 'none'`);
-  await measure('UI back, no blur', `document.getElementById('ui').style.display = ''; document.querySelectorAll('.hud *').forEach(e => e.style.backdropFilter = 'none')`);
-  await measure('no npcs', `${w}.npcs.group.visible = false`);
+  await measure('no npcs', `document.getElementById('ui').style.display = ''; ${w}.npcs.group.visible = false`);
   await measure('no npcs, no garage lights', `${w}.garage.group.traverse(o => { if (o.isPointLight) o.visible = false })`);
   await measure('+ no city', `${w}.city.group.visible = false`);
   await measure('+ pixel ratio 0.35', `${w}.renderer.setPixelRatio(0.35)`);

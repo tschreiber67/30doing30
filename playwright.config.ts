@@ -2,8 +2,14 @@ import { defineConfig } from '@playwright/test';
 
 // End-to-end tests drive the real game in Chrome with software WebGL, the
 // slowest renderer the game supports; timeouts are generous on purpose.
+
+// Tests tagged @perf run only via `npm run test:perf` (or PERF=1).
+const perf = !!process.env.PERF || process.env.npm_lifecycle_event === 'test:perf';
+
 export default defineConfig({
   testDir: 'tests/e2e',
+  grep: perf ? /@perf/ : undefined,
+  grepInvert: perf ? undefined : /@perf/,
   timeout: 90_000,
   expect: { timeout: 15_000 },
   fullyParallel: false,
