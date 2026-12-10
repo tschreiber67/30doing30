@@ -1,0 +1,709 @@
+{
+  "project": "30 Doing 30",
+  "milestones": [
+    {
+      "milestone": "M01",
+      "phase": 0,
+      "phaseName": "Harden the opening",
+      "title": "Balance: failure and exits",
+      "goal": "Realistic outcomes. Targets after 36 months in the AI Gold Rush: 20-30% shut down, 2-5% exits (acquisition or IPO), 6-10% indicted.",
+      "build": "Down rounds, bridge rounds, an acquisition market, stronger cash pressure. Statistical balance tests with fixed seeds.",
+      "doneWhen": "`npm run sim` hits the targets in all three eras within a stated tolerance, and a unit test locks the ranges.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M02",
+      "phase": 0,
+      "phaseName": "Harden the opening",
+      "title": "Software rendering performance",
+      "goal": "Playable frame rate on machines without a dedicated GPU.",
+      "build": "Measure first (`PERF=1`). Pause 3D rendering while the laptop is open, add frustum and distance culling for NPCs, an impostor or lower-detail rig for far characters, and an adaptive pixel ratio.",
+      "doneWhen": "The perf probe reports at least 80% of the empty-canvas ceiling in explore mode, and the F3 overlay shows the active tier.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M03",
+      "phase": 0,
+      "phaseName": "Harden the opening",
+      "title": "Saves, slots and settings",
+      "goal": "Robust persistence.",
+      "build": "Three save slots plus autosave, a migration chain for `SAVE_VERSION`, persisted settings (graphics, intro, controls), and export/import of a save file.",
+      "doneWhen": "A version-1 save loads after migration in a unit test, and slots work end to end.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M04",
+      "phase": 0,
+      "phaseName": "Harden the opening",
+      "title": "Debug console and replay",
+      "goal": "A tool that makes every later milestone faster to test.",
+      "build": "A backtick console with commands (set cash, skip months, trigger event, teleport, spawn offer) and an action log that replays a run deterministically.",
+      "doneWhen": "An e2e test reproduces a recorded run byte for byte through the replay log.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M05",
+      "phase": 1,
+      "phaseName": "The Living Valley",
+      "title": "The cast",
+      "goal": "150 to 250 named people beyond the 30 founders: employees, partners, spouses, angels, reporters.",
+      "build": "A seeded cast generator (roles, skills, traits, employer, ties) using `SampleNamer` from `core/sampleNames.ts` for every name, and a \"Directory\" laptop app. No contact details or realistic full names.",
+      "doneWhen": "The same seed produces the same cast, every name passes `isSampleName`, the sample data test still passes, and the directory is searchable.",
+      "dependsOn": [
+        "M03"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M06",
+      "phase": 1,
+      "phaseName": "The Living Valley",
+      "title": "Relationships and memories",
+      "goal": "People remember what happened between them.",
+      "build": "A relationship graph, memory events with weights, decay (grudges fade slower than gratitude), and opinion queries such as \"how does Marco feel about Chase\".",
+      "doneWhen": "Unit tests cover memory creation, decay and opinion scores, and the graph survives save/load.",
+      "dependsOn": [
+        "M05"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M07",
+      "phase": 1,
+      "phaseName": "The Living Valley",
+      "title": "Headcount becomes people",
+      "goal": "Companies employ named people instead of a number.",
+      "build": "Hire and fire specific candidates, salaries per person, and a team roster on the dashboard. Migrate old saves from headcount to generated staff.",
+      "doneWhen": "Every company's burn comes from its roster, and hiring shows real candidates.",
+      "dependsOn": [
+        "M05"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M08",
+      "phase": 1,
+      "phaseName": "The Living Valley",
+      "title": "The job market",
+      "goal": "Careers move across the valley every month.",
+      "build": "Quitting, poaching, layoffs, and choosing a next employer from memories. Wronged people go to rivals. Failed founders can merge into new companies.",
+      "doneWhen": "A 36-month sim shows people moving between companies, and a unit test confirms a wronged employee prefers a rival.",
+      "dependsOn": [
+        "M06",
+        "M07"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M09",
+      "phase": 1,
+      "phaseName": "The Living Valley",
+      "title": "Secrets that travel",
+      "goal": "Replace abstract evidence with who knows what.",
+      "build": "Secrets owned by people, gossip spreading along friendships, secrets moving with job changes, reporters working sources. Exposure reads from secrets.",
+      "doneWhen": "Indictment rates stay within the M01 targets, and a test shows a secret leaving with a departing employee.",
+      "dependsOn": [
+        "M06",
+        "M08"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M10",
+      "phase": 1,
+      "phaseName": "The Living Valley",
+      "title": "Valley Graph and gossip feed",
+      "goal": "Let the player see the living valley.",
+      "build": "A \"Valley Graph\" laptop app (who knows whom, where your alumni went) and career and gossip stories in Valley News.",
+      "doneWhen": "The graph renders for 200+ people without stalling, with an e2e test that filters it.",
+      "dependsOn": [
+        "M08"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M11",
+      "phase": 1,
+      "phaseName": "The Living Valley",
+      "title": "Co-founders",
+      "goal": "Start with a co-founder drawn from the cast.",
+      "build": "Co-founder pick at setup (or solo), equity split, co-founder conflict and breakup, and co-founder roles in the sim.",
+      "doneWhen": "A breakup can happen and changes equity, morale and focus; NPC founders have co-founders too.",
+      "dependsOn": [
+        "M06",
+        "M07"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M12",
+      "phase": 2,
+      "phaseName": "Phone and scenes",
+      "title": "The phone",
+      "goal": "A phone overlay for personal drama.",
+      "build": "Contacts, text threads, reply choices, and notifications. Move devil offers, runway warnings and co-founder messages to texts.",
+      "doneWhen": "A reply choice changes sim state, and threads persist through save/load.",
+      "dependsOn": [
+        "M05"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M13",
+      "phase": 2,
+      "phaseName": "Phone and scenes",
+      "title": "Scene system",
+      "goal": "Data-driven cutscenes.",
+      "build": "Scene scripts (shots, actors, poses, dialogue lines, choices, fades, title cards, sim effects) and a scene player reusing the flyover letterbox. A script validator.",
+      "doneWhen": "A sample scene plays from data in an e2e test, and invalid scripts fail validation in a unit test.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M14",
+      "phase": 2,
+      "phaseName": "Phone and scenes",
+      "title": "Interior sets",
+      "goal": "Places for scenes to happen.",
+      "build": "Small box-built sets: rooftop bar, VC conference room, boardroom, courtroom, coffee shop interior.",
+      "doneWhen": "Each set loads into a scene within the frame budget, with screenshots reviewed.",
+      "dependsOn": [
+        "M13"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M15",
+      "phase": 2,
+      "phaseName": "Phone and scenes",
+      "title": "Story threads",
+      "goal": "Storylines that unfold over months.",
+      "build": "A thread engine with hidden counters, triggers, branches and timeouts, a content format, and a lint script for story files.",
+      "doneWhen": "A sample three-beat thread runs across months in a unit test and survives save/load.",
+      "dependsOn": [
+        "M12",
+        "M13"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M16",
+      "phase": 3,
+      "phaseName": "Ego and conduct",
+      "title": "Ego and Judgment",
+      "goal": "The second way to fall.",
+      "build": "Hidden Ego and Judgment stats for all 30 founders and ego actions (Unicorn Tower lease, credit-taking podcast, $400k salary, Chief Vibes Officer) with short-term payoffs and delayed costs.",
+      "doneWhen": "Each action is unit tested for payoff and cost, and NPCs with high Ego take these actions more often in the sim.",
+      "dependsOn": [
+        "M07"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M17",
+      "phase": 3,
+      "phaseName": "Ego and conduct",
+      "title": "Morale and culture",
+      "goal": "The team reacts to how you lead.",
+      "build": "Per-person morale, attrition from morale, and \"Valley Vent\" anonymous reviews that affect hiring.",
+      "doneWhen": "Bad leadership measurably raises attrition in the sim.",
+      "dependsOn": [
+        "M07",
+        "M16"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M18",
+      "phase": 3,
+      "phaseName": "Ego and conduct",
+      "title": "Conduct storylines",
+      "goal": "The third way to fall, told the classic-film way.",
+      "build": "The affair thread (suggestive texts, rooftop scene, fade to black, \"The next morning\", 14 notifications), the undisclosed relationship, and favoritism. All built from phone, scenes, threads and secrets. Off-screen and consequence-focused; consenting adults only.",
+      "doneWhen": "Each storyline plays to at least two different endings in e2e tests.",
+      "dependsOn": [
+        "M09",
+        "M14",
+        "M15"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M19",
+      "phase": 3,
+      "phaseName": "Ego and conduct",
+      "title": "NPC scandals",
+      "goal": "The other 29 misbehave too.",
+      "build": "NPC founders run ego and conduct threads, with news coverage and knock-on effects (their people join you, their investors get cautious).",
+      "doneWhen": "A 36-month sim produces NPC conduct scandals at a tuned rate, visible in Valley News.",
+      "dependsOn": [
+        "M18"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M20",
+      "phase": 3,
+      "phaseName": "Ego and conduct",
+      "title": "Lessons",
+      "goal": "Real founder lessons behind the jokes.",
+      "build": "\"what a real investor would tell you\" cards after key moments, a founder journal collecting them, and a setting for satire-only or lessons-on.",
+      "doneWhen": "Every scheme, ego action and conduct thread has a lesson card, and the journal persists.",
+      "dependsOn": [
+        "M16"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M21",
+      "phase": 4,
+      "phaseName": "Decks and VC meetings",
+      "title": "Premade decks",
+      "goal": "Start from a ready deck.",
+      "build": "A premade deck for each of the 30 founders, each showing a lesson, plus deck version history.",
+      "doneWhen": "Every founder's deck loads, scores in an expected band, and passes a content lint.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M22",
+      "phase": 4,
+      "phaseName": "Decks and VC meetings",
+      "title": "Deck import and export",
+      "goal": "Bring your own deck.",
+      "build": "Paste or upload text, Markdown or JSON, map content to slide kinds, and export a deck to Markdown.",
+      "doneWhen": "Round trip (export then import) preserves the deck in a unit test, with an e2e upload test.",
+      "dependsOn": [
+        "M21"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M23",
+      "phase": 4,
+      "phaseName": "Decks and VC meetings",
+      "title": "PDF deck import (optional)",
+      "goal": "Upload a real PDF deck.",
+      "build": "Text extraction with pdf.js if the package mirror has it, page-to-slide mapping.",
+      "doneWhen": "A fixture PDF imports correctly. Skip if the dependency is unavailable.",
+      "dependsOn": [
+        "M22"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M24",
+      "phase": 4,
+      "phaseName": "Decks and VC meetings",
+      "title": "VC brain and the offline partner",
+      "goal": "Meetings that judge your deck like a partner would.",
+      "build": "A `VcBrain` interface with a structured verdict (score, red flags, questions, decision, lessons) and an offline engine built on deck scoring and each investor's personality. Templated dialogue. Lying in answers creates secrets.",
+      "doneWhen": "Each of the 11 investors gives distinct verdicts for the same deck in unit tests.",
+      "dependsOn": [
+        "M09",
+        "M21"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M25",
+      "phase": 4,
+      "phaseName": "Decks and VC meetings",
+      "title": "The partner meeting scene",
+      "goal": "The meeting plays out live.",
+      "build": "Walk into a Sand Hill office, slide-by-slide reactions, interruptions, two or three questions with typed or picked answers, and the outcome.",
+      "doneWhen": "A full meeting runs in an e2e test and the verdict drives funding.",
+      "dependsOn": [
+        "M14",
+        "M24"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M26",
+      "phase": 4,
+      "phaseName": "Decks and VC meetings",
+      "title": "Claude engine",
+      "goal": "Optional richer meetings using Claude.",
+      "build": "API key in settings, prompt building, JSON verdict validation, timeouts, and automatic fallback to the offline partner. Tests use recorded fixtures, with no network.",
+      "doneWhen": "Invalid or missing responses fall back cleanly in unit tests, and the game never requires a network.",
+      "dependsOn": [
+        "M24"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M27",
+      "phase": 4,
+      "phaseName": "Decks and VC meetings",
+      "title": "Follow-ups and diligence",
+      "goal": "Meetings have consequences.",
+      "build": "Pass emails with notes, advice that returns later, data room requests, and reference calls to your former employees (pulling from the Living Valley).",
+      "doneWhen": "A mistreated ex-employee can sink a reference check in an e2e scenario.",
+      "dependsOn": [
+        "M08",
+        "M24"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M28",
+      "phase": 4,
+      "phaseName": "Decks and VC meetings",
+      "title": "Term sheet negotiation",
+      "goal": "Valuation is not the only term.",
+      "build": "Liquidation preference, board seats, pro rata, option pool shuffle, exploding offers and counteroffers.",
+      "doneWhen": "Terms change later outcomes, such as exit payouts and board control, in unit tests.",
+      "dependsOn": [
+        "M29"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M29",
+      "phase": 5,
+      "phaseName": "Company depth",
+      "title": "Cap table",
+      "goal": "Ownership that dilutes.",
+      "build": "SAFEs and priced rounds, an option pool, dilution per round, and a cap table view.",
+      "doneWhen": "The cap table always sums to 100% in property tests, and founder ownership is shown on The List.",
+      "dependsOn": [
+        "M11"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M30",
+      "phase": 5,
+      "phaseName": "Company depth",
+      "title": "Board of directors",
+      "goal": "The people who can fire you.",
+      "build": "Board seats from rounds, quarterly board meetings (as scenes), a board confidence meter, and CEO removal.",
+      "doneWhen": "A CEO can be removed in a test scenario, and board meetings reflect metrics and scandals.",
+      "dependsOn": [
+        "M14",
+        "M28"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M31",
+      "phase": 5,
+      "phaseName": "Company depth",
+      "title": "Competitors and sector mechanics",
+      "goal": "Companies compete.",
+      "build": "Rivals in the same sector share a market, marketplace liquidity, enterprise sales cycles, and hardware inventory. Avoid biology and security sectors.",
+      "doneWhen": "Two companies in one sector measurably affect each other's growth in the sim.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M32",
+      "phase": 5,
+      "phaseName": "Company depth",
+      "title": "Market events",
+      "goal": "The world changes mid-run.",
+      "build": "Random macro events (a bank collapse, a crypto crash, an AI hype spike, a rate hike) with news and sim effects.",
+      "doneWhen": "Each event has a seeded trigger, a unit test, and a news story.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M33",
+      "phase": 6,
+      "phaseName": "The world comes alive",
+      "title": "Event calendar",
+      "goal": "Things to show up for.",
+      "build": "Monthly mixers, conferences, hackathons and dinners; attending costs focus and builds relationships.",
+      "doneWhen": "Attendance changes relationships and the calendar app lists events.",
+      "dependsOn": [
+        "M06"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M34",
+      "phase": 6,
+      "phaseName": "The world comes alive",
+      "title": "Demo Day",
+      "goal": "The big pitch at The Accelerant.",
+      "build": "A crowd scene, a timed pitch, an investor interest meter, and follow-up intros.",
+      "doneWhen": "Demo Day plays in e2e and its result feeds investor intros.",
+      "dependsOn": [
+        "M25",
+        "M33"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M35",
+      "phase": 6,
+      "phaseName": "The world comes alive",
+      "title": "Playable landmarks",
+      "goal": "Walk into the buildings.",
+      "build": "Enterable coffee shop, Accelerant, Unicorn Tower lobby and courthouse, each with an interaction.",
+      "doneWhen": "The player can enter and leave each one, with e2e coverage.",
+      "dependsOn": [
+        "M14"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M36",
+      "phase": 6,
+      "phaseName": "The world comes alive",
+      "title": "Office progression",
+      "goal": "Your workplace shows your success.",
+      "build": "Garage, then co-working space, then office, then a Unicorn Tower floor, with employees visible at desks.",
+      "doneWhen": "Moving offices changes the set and burn, and the roster appears at desks.",
+      "dependsOn": [
+        "M07",
+        "M35"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M37",
+      "phase": 6,
+      "phaseName": "The world comes alive",
+      "title": "Street conversations",
+      "goal": "Talk to anyone you meet.",
+      "build": "Dialogue driven by relationship state: gossip, recruiting, grudges.",
+      "doneWhen": "The same NPC says different things depending on memories, in unit and e2e tests.",
+      "dependsOn": [
+        "M06"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M38",
+      "phase": 6,
+      "phaseName": "The world comes alive",
+      "title": "Weather and seasons",
+      "goal": "Time feels real.",
+      "build": "Seasons by month, fog days, rain, and traffic density by era.",
+      "doneWhen": "Weather is deterministic by seed, and costs stay within the frame budget.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M39",
+      "phase": 7,
+      "phaseName": "Consequences and endings",
+      "title": "Investigation and trial",
+      "goal": "The courthouse pays off.",
+      "build": "Subpoenas, lawyer choice, plea or trial, a courtroom scene, witnesses drawn from people holding your secrets, and the verdict.",
+      "doneWhen": "Trials play to at least three outcomes in e2e tests.",
+      "dependsOn": [
+        "M09",
+        "M14"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M40",
+      "phase": 7,
+      "phaseName": "Consequences and endings",
+      "title": "Second acts",
+      "goal": "Life after the fall or the exit.",
+      "build": "After removal, failure or exit: start again, join another of the 30, become an angel, or launch a podcast.",
+      "doneWhen": "The run continues after a game-ending event in each path.",
+      "dependsOn": [
+        "M30"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M41",
+      "phase": 7,
+      "phaseName": "Consequences and endings",
+      "title": "Exits",
+      "goal": "Winning looks like something.",
+      "build": "Acquisition negotiations, acqui-hires, an IPO roadshow, and a bell-ringing scene. Payouts follow the cap table and terms.",
+      "doneWhen": "Payouts match the cap table in tests, and each exit type has a scene.",
+      "dependsOn": [
+        "M29",
+        "M28"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M42",
+      "phase": 7,
+      "phaseName": "Consequences and endings",
+      "title": "Three years later",
+      "goal": "The payoff of the premise.",
+      "build": "A \"30 Under 30, three years later\" magazine spread with all 30 fates, where their people ended up, and a shareable recap image.",
+      "doneWhen": "The epilogue renders for any run, with screenshots reviewed.",
+      "dependsOn": [
+        "M08",
+        "M39"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M43",
+      "phase": 7,
+      "phaseName": "Consequences and endings",
+      "title": "Founder arcs: founders 1-10",
+      "goal": "Personal storylines for founders 1-10.",
+      "build": "Per-founder threads tied to their trait, idea and temptations.",
+      "doneWhen": "Each arc can be completed in a scripted e2e run and passes the story lint.",
+      "dependsOn": [
+        "M15",
+        "M18"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M44",
+      "phase": 7,
+      "phaseName": "Consequences and endings",
+      "title": "Founder arcs: founders 11-20",
+      "goal": "Personal storylines for founders 11-20.",
+      "build": "Per-founder threads tied to their trait, idea and temptations.",
+      "doneWhen": "Each arc can be completed in a scripted e2e run and passes the story lint.",
+      "dependsOn": [
+        "M15",
+        "M18"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M45",
+      "phase": 7,
+      "phaseName": "Consequences and endings",
+      "title": "Founder arcs: founders 21-30",
+      "goal": "Personal storylines for founders 21-30.",
+      "build": "Per-founder threads tied to their trait, idea and temptations.",
+      "doneWhen": "Each arc can be completed in a scripted e2e run and passes the story lint.",
+      "dependsOn": [
+        "M15",
+        "M18"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M46",
+      "phase": 8,
+      "phaseName": "Player experience",
+      "title": "Tutorial",
+      "goal": "A guided first month with a mentor character and contextual hints.",
+      "build": "",
+      "doneWhen": "A new player completes month one guided, with e2e coverage.",
+      "dependsOn": [
+        "M12"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M47",
+      "phase": 8,
+      "phaseName": "Player experience",
+      "title": "Settings and accessibility",
+      "goal": "Key remapping, text size, colorblind-safe meters, reduced motion and pause.",
+      "build": "",
+      "doneWhen": "Each setting persists and an accessibility check passes on the main screens.",
+      "dependsOn": [
+        "M03"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M48",
+      "phase": 8,
+      "phaseName": "Player experience",
+      "title": "UI polish",
+      "goal": "A consistent laptop OS: a notification center, transitions and shared components.",
+      "build": "",
+      "doneWhen": "All apps use the shared components and screenshots are reviewed.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M49",
+      "phase": 8,
+      "phaseName": "Player experience",
+      "title": "Custom founder",
+      "goal": "Edit your founder's look and name, or create a 31st founder.",
+      "build": "",
+      "doneWhen": "The custom founder works through the whole opening.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M50",
+      "phase": 8,
+      "phaseName": "Player experience",
+      "title": "Achievements and run history",
+      "goal": "\"Honest Unicorn\", \"Indicted at 29\", stats across runs.",
+      "build": "",
+      "doneWhen": "Achievements unlock from sim events and persist.",
+      "dependsOn": [
+        "M03"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M51",
+      "phase": 8,
+      "phaseName": "Player experience",
+      "title": "Audio (optional)",
+      "goal": "Procedural WebAudio sound effects and music, muted by default.",
+      "build": "",
+      "doneWhen": "Audio is unit tested through the WebAudio graph and checked by ear.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M52",
+      "phase": 9,
+      "phaseName": "Release",
+      "title": "Final balance and difficulty",
+      "goal": "Tuned difficulty curves and a sim report covering every system.",
+      "build": "",
+      "doneWhen": "Targets for every era and difficulty are met and locked in tests.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M53",
+      "phase": 9,
+      "phaseName": "Release",
+      "title": "Long-run stability",
+      "goal": "No leaks or slowdowns over a full 36-month run.",
+      "build": "",
+      "doneWhen": "Memory and frame time stay flat across a full automated run.",
+      "dependsOn": [],
+      "status": "planned"
+    },
+    {
+      "milestone": "M54",
+      "phase": 9,
+      "phaseName": "Release",
+      "title": "Full playthrough tests",
+      "goal": "An automated 36-month playthrough with screenshot regression.",
+      "build": "",
+      "doneWhen": "It runs in CI-style headless mode in under 15 minutes.",
+      "dependsOn": [
+        "M04"
+      ],
+      "status": "planned"
+    },
+    {
+      "milestone": "M55",
+      "phase": 9,
+      "phaseName": "Release",
+      "title": "Release package",
+      "goal": "Production build, offline bundle, release notes, and an installable PWA for a desktop feel.",
+      "build": "",
+      "doneWhen": "The zip runs from `serve:dist` on a clean machine.",
+      "dependsOn": [],
+      "status": "planned"
+    }
+  ]
+}

@@ -58,6 +58,85 @@ E2E options: `PW_CHANNEL=chrome` uses an installed Chrome instead of Playwright'
 
 Ten schemes, from "Round Up the MRR" to "Borrow From the Float". Each one boosts *reported* metrics or investor appeal and leaves *evidence* that never fully goes away. Evidence plus fame becomes *heat*; whistleblowers, journalists, short sellers and a regulator roll against it every month. Exposure climbs from Clean to Whispers, Rumors, Press Inquiry, Exposé and Investigation, and a sustained investigation with enough evidence ends in an indictment. Coming clean cuts the evidence but costs valuation and reputation.
 
+## Roadmap
+
+This repo is the opening build: session setup, character select, the flyover, the garage laptop and the core simulation. The complete game is planned as **55 milestones in ten phases**. Each milestone ends with something playable or checkable, and the plan for each is revisited based on what the previous milestone turned up.
+
+| Phase | Milestones | Count |
+|---|---|---|
+| 0. Harden the opening | M01-M04 | 4 |
+| 1. The Living Valley | M05-M11 | 7 |
+| 2. Phone and scenes | M12-M15 | 4 |
+| 3. Ego and conduct | M16-M20 | 5 |
+| 4. Decks and VC meetings | M21-M28 | 8 |
+| 5. Company depth | M29-M32 | 4 |
+| 6. The world comes alive | M33-M38 | 6 |
+| 7. Consequences and endings | M39-M45 | 7 |
+| 8. Player experience | M46-M51 | 6 |
+| 9. Release | M52-M55 | 4 |
+
+Goals, scope, "done when" checks and dependencies for every milestone are in [docs/ROADMAP.md](docs/ROADMAP.md). The same list is in [docs/milestones.csv](docs/milestones.csv) (opens in Excel) and [docs/milestones.json](docs/milestones.json), with a status column. Follow the "Depends on" column rather than strict numeric order.
+
+### Milestones by phase
+
+| Phase | Milestone | Title | Depends on |
+|---|---|---|---|
+| 0. Harden the opening | M01 | Balance: failure and exits | - |
+| 0. Harden the opening | M02 | Software rendering performance | - |
+| 0. Harden the opening | M03 | Saves, slots and settings | - |
+| 0. Harden the opening | M04 | Debug console and replay | - |
+| 1. The Living Valley | M05 | The cast | M03 |
+| 1. The Living Valley | M06 | Relationships and memories | M05 |
+| 1. The Living Valley | M07 | Headcount becomes people | M05 |
+| 1. The Living Valley | M08 | The job market | M06, M07 |
+| 1. The Living Valley | M09 | Secrets that travel | M06, M08 |
+| 1. The Living Valley | M10 | Valley Graph and gossip feed | M08 |
+| 1. The Living Valley | M11 | Co-founders | M06, M07 |
+| 2. Phone and scenes | M12 | The phone | M05 |
+| 2. Phone and scenes | M13 | Scene system | - |
+| 2. Phone and scenes | M14 | Interior sets | M13 |
+| 2. Phone and scenes | M15 | Story threads | M12, M13 |
+| 3. Ego and conduct | M16 | Ego and Judgment | M07 |
+| 3. Ego and conduct | M17 | Morale and culture | M07, M16 |
+| 3. Ego and conduct | M18 | Conduct storylines | M09, M14, M15 |
+| 3. Ego and conduct | M19 | NPC scandals | M18 |
+| 3. Ego and conduct | M20 | Lessons | M16 |
+| 4. Decks and VC meetings | M21 | Premade decks | - |
+| 4. Decks and VC meetings | M22 | Deck import and export | M21 |
+| 4. Decks and VC meetings | M23 | PDF deck import (optional) | M22 |
+| 4. Decks and VC meetings | M24 | VC brain and the offline partner | M09, M21 |
+| 4. Decks and VC meetings | M25 | The partner meeting scene | M14, M24 |
+| 4. Decks and VC meetings | M26 | Claude engine | M24 |
+| 4. Decks and VC meetings | M27 | Follow-ups and diligence | M08, M24 |
+| 4. Decks and VC meetings | M28 | Term sheet negotiation | M29 |
+| 5. Company depth | M29 | Cap table | M11 |
+| 5. Company depth | M30 | Board of directors | M14, M28 |
+| 5. Company depth | M31 | Competitors and sector mechanics | - |
+| 5. Company depth | M32 | Market events | - |
+| 6. The world comes alive | M33 | Event calendar | M06 |
+| 6. The world comes alive | M34 | Demo Day | M25, M33 |
+| 6. The world comes alive | M35 | Playable landmarks | M14 |
+| 6. The world comes alive | M36 | Office progression | M07, M35 |
+| 6. The world comes alive | M37 | Street conversations | M06 |
+| 6. The world comes alive | M38 | Weather and seasons | - |
+| 7. Consequences and endings | M39 | Investigation and trial | M09, M14 |
+| 7. Consequences and endings | M40 | Second acts | M30 |
+| 7. Consequences and endings | M41 | Exits | M29, M28 |
+| 7. Consequences and endings | M42 | Three years later | M08, M39 |
+| 7. Consequences and endings | M43 | Founder arcs: founders 1-10 | M15, M18 |
+| 7. Consequences and endings | M44 | Founder arcs: founders 11-20 | M15, M18 |
+| 7. Consequences and endings | M45 | Founder arcs: founders 21-30 | M15, M18 |
+| 8. Player experience | M46 | Tutorial | M12 |
+| 8. Player experience | M47 | Settings and accessibility | M03 |
+| 8. Player experience | M48 | UI polish | - |
+| 8. Player experience | M49 | Custom founder | - |
+| 8. Player experience | M50 | Achievements and run history | M03 |
+| 8. Player experience | M51 | Audio (optional) | - |
+| 9. Release | M52 | Final balance and difficulty | - |
+| 9. Release | M53 | Long-run stability | - |
+| 9. Release | M54 | Full playthrough tests | M04 |
+| 9. Release | M55 | Release package | - |
+
 ## Project layout
 
 ```
@@ -73,7 +152,7 @@ tests/
   unit/    Vitest
   e2e/     Playwright (opening flow + performance probes)
 scripts/   balance simulator, static server
-docs/      design and architecture notes
+docs/      design, architecture and roadmap
 ```
 
 The simulation never imports the world or the UI, so it runs headless in tests and in `scripts/simulate.ts`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
